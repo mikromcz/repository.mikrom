@@ -2,6 +2,7 @@
 
 This repository contains the following Kodi addons:
 - [TALK.cz Video Addon](https://github.com/mikromcz/plugin.video.talk.cz)
+- [HeroHero.co Video Addon](https://github.com/mikromcz/plugin.video.herohero.co)
 
 ## Installation Instructions
 
