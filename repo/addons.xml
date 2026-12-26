@@ -17,7 +17,47 @@
         </assets>
       </extension>
     </addon>
-    <addon id="plugin.video.talk.cz" name="TALK" provider-name="mikrom" version="1.9.0">
+    <addon id="plugin.video.herohero.co" name="Herohero" version="1.2.6" provider-name="mikrom">
+      <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.requests" version="2.22.0"/>
+        <import addon="inputstream.adaptive" version="19.0.0" optional="true"/>
+        <import addon="plugin.video.youtube" version="6.0.0" optional="true"/>
+      </requires>
+      <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+      </extension>
+      <extension point="xbmc.service" library="service.py" start="login"/>
+      <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Watch videos and podcasts from Herohero creators</summary>
+        <summary lang="cs_CZ">Videa a podcasty od tvůrců na Herohero</summary>
+        <description lang="en_GB">Unofficial Kodi client for herohero.co. Browse your feed, followed creators and subscriptions, explore new creators and play their videos and podcasts. Log in with your Herohero e-mail and password in the add-on settings to access subscriber-only content.</description>
+        <description lang="cs_CZ">Neoficiální doplněk pro herohero.co. Procházejte svůj feed, sledované tvůrce a předplatné, objevujte nové tvůrce a přehrávejte jejich videa a podcasty. Pro obsah pro předplatitele se přihlaste e-mailem a heslem v nastavení doplňku.</description>
+        <disclaimer lang="en_GB">This add-on is not affiliated with or endorsed by Herohero.</disclaimer>
+        <disclaimer lang="cs_CZ">Tento doplněk není nijak spojený se společností Herohero ani jí schválený.</disclaimer>
+        <platform>all</platform>
+        <license>MIT</license>
+        <website>https://herohero.co</website>
+        <news>1.2.6 - Fix: after a few minutes posts showed as locked (session not renewed); possible Kodi crash after playback (no background threads, no forced listing refresh); emoji removed from titles
+1.2.5 - Fix: watched tick now shown for watched videos in every window (not only in the Videos window)
+1.2.4 - Fix: videos started one after another when the add-on was opened from the Music section (Kodi queued the folder there); the add-on is now listed only under Videos
+1.2.3 - Autoplay of the next video is off by default and blocked however Kodi starts it; play requests are logged
+1.2.2 - New setting to stop playing the next video automatically when one ends
+1.2.1 - Czech disclaimer; view mode options removed from settings (Kodi remembers the chosen view itself)
+1.2.0 - Two-factor authentication (authenticator app) supported at login
+1.1.2 - Fix possible Kodi crash after playback: refresh the listing only when Kodi is idle
+1.1.1 - Fix: creator lists (Following, Subscriptions, Explore) now really open in the chosen view (Wide list)
+1.1.0 - Watch progress synced with herohero.co both ways: resume where you left off, progress bars, Continue watching includes Kodi playback
+1.0.2 - Wide list view for creators (configurable view modes); context menu: follow/unfollow, save/remove post
+1.0.1 - Log in button and login status in settings; menu reloads after closing settings
+1.0.0 - Initial release</news>
+        <assets>
+          <icon>resources/media/icon.png</icon>
+          <fanart>resources/media/fanart.jpg</fanart>
+        </assets>
+      </extension>
+    </addon>
+    <addon id="plugin.video.talk.cz" name="STANDASHOW" provider-name="mikrom" version="2.0.0">
       <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests" version="2.22.0"/>
@@ -27,12 +67,12 @@
         <provides>video</provides>
       </extension>
       <extension point="xbmc.addon.metadata">
-        <summary lang="cs_CZ">[COLOR limegreen]TALK[/COLOR] | Nejlepší české podcasty</summary>
-        <description lang="cs_CZ">Sledujte [COLOR limegreen]STANDASHOW[/COLOR], [COLOR limegreen]TECH GUYS[/COLOR], [COLOR limegreen]JADRNOU VĚDU[/COLOR], [COLOR limegreen]ZA HRANICÍ[/COLOR], [COLOR limegreen]MOVIE WITCHES[/COLOR], [COLOR limegreen]DESIGN TALK[/COLOR] a další pořady z talk.cz pohodlně v Kodi.
+        <summary lang="cs_CZ">[COLOR limegreen]STANDASHOW[/COLOR] | Nejlepší podcasty na světě. Nebo aspoň v Bruntále</summary>
+        <description lang="cs_CZ">Sledujte [COLOR limegreen]Podcasty[/COLOR], [COLOR limegreen]TECHGUYS[/COLOR], [COLOR limegreen]Rozhovory s odborníky[/COLOR], [COLOR limegreen]3 Borci[/COLOR], [COLOR limegreen]TALK archiv[/COLOR] a další playlisty ze standashow.cz pohodlně v Kodi.
 
-Doplněk vyžaduje aktivní předplatné na TALK.cz.</description>
-        <disclaimer lang="cs_CZ">Neoficiální doplněk bez přímé vazby na TALK TV. Poskytuje přístup k obsahu dostupnému na talktv.cz pro přihlášené uživatele. Veškerý obsah a ochranné známky náleží jejich příslušným vlastníkům.</disclaimer>
-        <website>https://www.talk.cz/</website>
+Doplněk vyžaduje aktivní předplatné na STANDASHOW.cz.</description>
+        <disclaimer lang="cs_CZ">Neoficiální doplněk bez přímé vazby na STANDASHOW. Poskytuje přístup k obsahu dostupnému na standashow.cz pro přihlášené uživatele. Veškerý obsah a ochranné známky náleží jejich příslušným vlastníkům.</disclaimer>
+        <website>https://www.standashow.cz/</website>
         <source>https://github.com/mikromcz/plugin.video.talk.cz</source>
         <platform>all</platform>
         <license>MIT</license>
@@ -47,6 +87,24 @@ Doplněk vyžaduje aktivní předplatné na TALK.cz.</description>
           <screenshot>resources/screenshot-4.png</screenshot>
         </assets>
         <news>[COLOR slategrey]Poznámka: Neumím programovat, a už vůbec ne v Pythonu. Drtivou většinu kódu vygeneroval Claude.AI. A leccos také GitHub Copilot :)[/COLOR]
+2.0.0 (2026-12-26)
+• TALK.cz je teď STANDASHOW.cz - doplněk přepsaný pro nový web
+• Nové menu: STANDANEWS, Nejnovější videa, Standa doporučuje, Playlisty, Hledat, Živě
+• Playlisty se načítají přímo z webu (Podcasty, TECHGUYS, Rozhovory s odborníky, TALK archiv, ...)
+• TALK archiv: původní pořady (Jadrná věda, Za hranicí, Movie Witches, Design Talk) jako podsložky s jejich původními ikonami
+• Přehrávání přes nový přehrávač (HLS i MP4, 240p až 1080p); pevnou kvalitu lze zvolit i pro HLS
+• Přehrávání HLS přečká krátké výpadky serveru s videi: nedostupný úsek se zkusí znovu, případně se vezme z jiné kvality, a nefunkční kvalita se vynechá
+• Pozice přehrávání se dál ukládá na web a lze z ní pokračovat
+• TALKNEWS → STANDANEWS (seznam, notifikace na pozadí, okamžitá kontrola z kontextového menu)
+• STANDANEWS: celý příspěvek i s komentáři (jména autorů zeleně, odpovědi odsazené)
+• STANDASHOW je zeleně v názvech a popisech videí; nový SHOWSTANDA mód v nastavení (jako na webu)
+• Živě: Čumil stream funguje i s novým doplňkem YouTube 8
+• Cookie, které server obnoví, se samo uloží do nastavení
+• Oprava: tlačítko "Nastavení InputStream Adaptive" nastavení skutečně otevře
+• Odstraněno: Populární a Nejlepší videa, Pokračovat v přehrávání, Tvůrci a Přeskočit YouTube část (nový web je nemá)
+• Odstraněno: clearlogo pořadů (přestalo se zobrazovat)
+• Po aktualizaci je potřeba zadat nové PHPSESSID ze standashow.cz
+
 1.9.0 (2026-09-26)
 • Oprava: Kodi si opět pamatuje rozkoukaná videa - zobrazuje se půlměsíc a přehrávání pokračuje od uložené pozice (dříve začínalo vždy od začátku)
 • Oprava: při zastavení videa se na web odešle poslední pozice (dříve se ztratilo až 30 sekund sledování)
