@@ -1,0 +1,44 @@
+name: Update addons
+
+# Started by the release workflow of each addon, or manually from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-addons
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # To add an addon, append its repository name here
+      ADDONS: plugin.video.talk.cz plugin.video.herohero.co
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download latest releases
+        run: |
+          for addon in $ADDONS; do
+            gh release download --repo "$GITHUB_REPOSITORY_OWNER/$addon" \
+              --pattern "$addon-*.zip" --dir "repo/$addon" --skip-existing
+          done
+
+      - name: Generate repository
+        run: python3 _repo_generator.py
+
+      - name: Commit and push
+        run: |
+          git add repo
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          zips=$(git diff --cached --name-only --diff-filter=A -- 'repo/*.zip' | xargs -r -n1 basename -s .zip | paste -sd ' ')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "${zips:-Regenerate repository}"
+          git push

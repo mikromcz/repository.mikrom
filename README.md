@@ -14,7 +14,11 @@ This repository contains the following Kodi addons:
 
 ## Development
 
-To update the repository:
-1. Place your addon in the root directory
-2. Run `python3 _repo_generator.py`
-3. Commit and push changes to GitHub
+The repository updates itself. Publishing a release `vX.Y.Z` in an addon's GitHub repository builds the zip, attaches it to the release and starts the [Update addons](.github/workflows/update.yml) workflow here, which downloads the latest releases, runs `_repo_generator.py` and pushes the result. Pre-releases are skipped.
+
+The workflow can also be started manually: Actions > Update addons > Run workflow.
+
+To add a new addon:
+1. Add its repository name to `ADDONS` in [update.yml](.github/workflows/update.yml)
+2. Copy `.github/workflows/release.yml` and the `export-ignore` lines of `.gitattributes` from an existing addon
+3. Add the `KODI_REPO_TOKEN` secret to its repository: a fine-grained token limited to `repository.mikrom` with the Actions: Read and write permission

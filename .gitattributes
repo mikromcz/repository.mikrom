@@ -1,0 +1,5 @@
+# LF everywhere, so that addons.xml.md5 matches what GitHub serves
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary

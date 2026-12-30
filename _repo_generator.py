@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import os
+import re
 import hashlib
 from xml.dom import minidom
 import zipfile
@@ -43,20 +44,22 @@ class Generator:
 
         # Create the zip file directly
         zip_path = os.path.join(repo_folder, "repository.mikrom-1.0.0.zip")
+        contents = {}
+        for name in ["addon.xml", "icon.png", "fanart.jpg"]:
+            path = os.path.join(self.tools_path, name)
+            if os.path.exists(path):
+                with open(path, 'rb') as f:
+                    contents[f"repository.mikrom/{name}"] = f.read()
+
+        # Keep the existing zip if nothing changed, so that git sees no difference
         if os.path.exists(zip_path):
-            os.remove(zip_path)
+            with zipfile.ZipFile(zip_path) as zip_ref:
+                if {name: zip_ref.read(name) for name in zip_ref.namelist()} == contents:
+                    return
 
         with zipfile.ZipFile(zip_path, 'w', compression=zipfile.ZIP_DEFLATED) as zip_ref:
-            # Add addon.xml
-            addon_xml_path = os.path.join(self.tools_path, "addon.xml")
-            if os.path.exists(addon_xml_path):
-                zip_ref.write(addon_xml_path, "repository.mikrom/addon.xml")
-
-            # Add assets if they exist
-            for asset in ["icon.png", "fanart.jpg"]:
-                asset_path = os.path.join(self.tools_path, asset)
-                if os.path.exists(asset_path):
-                    zip_ref.write(asset_path, f"repository.mikrom/{asset}")
+            for name, data in contents.items():
+                zip_ref.writestr(name, data)
 
     def _generate_md5(self, path):
         """
@@ -64,6 +67,29 @@ class Generator:
         """
         with open(path, 'rb') as f:
             return hashlib.md5(f.read()).hexdigest()
+
+    @staticmethod
+    def _version_key(version):
+        """
+        Sort key for versions: 1.10.0 > 1.9.0 > 1.9.0~alpha1
+        """
+        base, _, prerelease = version.partition('~')
+        return [int(n) for n in re.findall(r'\d+', base)], not prerelease, prerelease
+
+    def _extract_assets(self, zip_ref, addon, folder_path):
+        """
+        Extract icon, fanart and screenshots, which Kodi loads directly from the repository
+        """
+        addon_id = addon.getAttribute("id")
+        for assets in addon.getElementsByTagName("assets"):
+            for node in assets.childNodes:
+                if node.nodeType != node.ELEMENT_NODE or not node.firstChild:
+                    continue
+                asset = node.firstChild.nodeValue.strip()
+                target = os.path.join(folder_path, *asset.split('/'))
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                with open(target, 'wb') as f:
+                    f.write(zip_ref.read(f"{addon_id}/{asset}"))
 
     def _get_version_from_zip(self, zip_path):
         """
@@ -115,7 +141,7 @@ class Generator:
                 processed_addons.add(addon_id)
 
         # Process addon folders in repo directory
-        for addon_folder in os.listdir(self.repo_path):
+        for addon_folder in sorted(os.listdir(self.repo_path)):
             folder_path = os.path.join(self.repo_path, addon_folder)
             if not os.path.isdir(folder_path) or addon_folder.startswith('.'):
                 continue
@@ -132,7 +158,7 @@ class Generator:
                 zip_path = os.path.join(folder_path, zip_file)
                 version = self._get_version_from_zip(zip_path)
                 if version:
-                    if latest_version is None or version > latest_version:
+                    if latest_version is None or self._version_key(version) > self._version_key(latest_version):
                         latest_version = version
                         latest_zip = zip_path
 
@@ -152,13 +178,14 @@ class Generator:
                             addon_id = addon.getAttribute("id")
                             if addon_id not in processed_addons:
                                 print(f"Processing {addon_id} version {addon.getAttribute('version')}")
+                                self._extract_assets(zip_ref, addon, folder_path)
                                 addons_root.appendChild(addon)
                                 processed_addons.add(addon_id)
 
         # Clean up and save addons.xml
         self._clean_xml(addons_xml.documentElement)
         addons_xml_path = os.path.join(self.repo_path, "addons.xml")
-        with open(addons_xml_path, 'w', encoding='utf-8') as f:
+        with open(addons_xml_path, 'w', encoding='utf-8', newline='\n') as f:
             addons_xml.writexml(f, encoding='utf-8', indent="  ", newl="\n", addindent="  ")
 
         # Generate MD5
