@@ -17,7 +17,7 @@
         </assets>
       </extension>
     </addon>
-    <addon id="plugin.video.herohero.co" name="Herohero" version="1.2.6" provider-name="mikrom">
+    <addon id="plugin.video.herohero.co" name="Herohero" version="1.3.0" provider-name="mikrom">
       <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests" version="2.22.0"/>
@@ -38,19 +38,58 @@
         <platform>all</platform>
         <license>MIT</license>
         <website>https://herohero.co</website>
-        <news>1.2.6 - Fix: after a few minutes posts showed as locked (session not renewed); possible Kodi crash after playback (no background threads, no forced listing refresh); emoji removed from titles
-1.2.5 - Fix: watched tick now shown for watched videos in every window (not only in the Videos window)
-1.2.4 - Fix: videos started one after another when the add-on was opened from the Music section (Kodi queued the folder there); the add-on is now listed only under Videos
-1.2.3 - Autoplay of the next video is off by default and blocked however Kodi starts it; play requests are logged
-1.2.2 - New setting to stop playing the next video automatically when one ends
-1.2.1 - Czech disclaimer; view mode options removed from settings (Kodi remembers the chosen view itself)
-1.2.0 - Two-factor authentication (authenticator app) supported at login
-1.1.2 - Fix possible Kodi crash after playback: refresh the listing only when Kodi is idle
-1.1.1 - Fix: creator lists (Following, Subscriptions, Explore) now really open in the chosen view (Wide list)
-1.1.0 - Watch progress synced with herohero.co both ways: resume where you left off, progress bars, Continue watching includes Kodi playback
-1.0.2 - Wide list view for creators (configurable view modes); context menu: follow/unfollow, save/remove post
-1.0.1 - Log in button and login status in settings; menu reloads after closing settings
-1.0.0 - Initial release</news>
+        <news>1.3.0 (2026-12-31)
+• Bezpečnost: přehrávají se jen streamy přes HTTPS, jiné adresy ze serveru doplněk odmítne
+• Bezpečnost: odhlášení ukončí relaci i na serveru a smaže ze souboru relace všechny přihlašovací údaje; když ho server nepotvrdí, doplněk na to upozorní
+• Před odhlášením a před sledováním tvůrce se doplněk zeptá na potvrzení
+• Oprava: doplněk mohl zamrznout, když nešlo zapisovat do složky profilu
+
+1.2.6 (2026-12-06)
+• Oprava: po několika minutách se příspěvky zobrazovaly jako zamčené (přihlášení se neobnovovalo včas)
+• Oprava: možný pád Kodi po přehrávání (bez vláken na pozadí a bez vynuceného obnovení seznamu)
+• Z názvů se odstraňují emoji, která Kodi neumí zobrazit
+
+1.2.5 (2026-12-06)
+• Oprava: zhlédnutá videa mají fajfku v každém okně Kodi, nejen v sekci Videa
+
+1.2.4 (2026-12-06)
+• Oprava: po otevření doplňku ze sekce Hudba se videa spouštěla jedno za druhým (Kodi tam zařadilo do fronty celý seznam)
+• Doplněk se nabízí jen v sekci Videa
+
+1.2.3 (2026-12-06)
+• Automatické přehrání dalšího videa je ve výchozím stavu vypnuté a blokuje se bez ohledu na to, jak ho Kodi spustí
+• Požadavky na přehrání se zapisují do logu
+
+1.2.2 (2026-12-06)
+• Nové nastavení: po skončení videa nepřehrávat automaticky další
+
+1.2.1 (2026-12-05)
+• Český disclaimer
+• Z nastavení odebrány volby zobrazení seznamů (Kodi si zvolené zobrazení pamatuje samo)
+
+1.2.0 (2026-12-05)
+• Přihlášení s dvoufázovým ověřením (ověřovací aplikace)
+
+1.1.2 (2026-12-05)
+• Oprava: možný pád Kodi po přehrávání (seznam se obnoví, až když je Kodi nečinné)
+
+1.1.1 (2026-12-05)
+• Oprava: seznamy tvůrců (Sledované, Předplatné, Objevovat) se opravdu otevřou ve zvoleném zobrazení (Široký seznam)
+
+1.1.0 (2026-12-05)
+• Synchronizace průběhu sledování s herohero.co v obou směrech: pokračování tam, kde jste skončili, a ukazatele průběhu
+• Pokračovat ve sledování zahrnuje i videa přehraná v Kodi
+
+1.0.2
+• Zobrazení Široký seznam pro tvůrce (s volbou zobrazení v nastavení)
+• Kontextové menu: sledovat / přestat sledovat tvůrce, uložit / odebrat příspěvek
+
+1.0.1 (2026-12-04)
+• Tlačítko Přihlásit se a stav přihlášení v nastavení
+• Po zavření nastavení se znovu načte menu
+
+1.0.0 (2026-12-04)
+• První verze</news>
         <assets>
           <icon>resources/media/icon.png</icon>
           <fanart>resources/media/fanart.jpg</fanart>
