@@ -57,7 +57,7 @@
         </assets>
       </extension>
     </addon>
-    <addon id="plugin.video.talk.cz" name="STANDASHOW" provider-name="mikrom" version="2.0.0">
+    <addon id="plugin.video.talk.cz" name="STANDASHOW" provider-name="mikrom" version="2.1.0">
       <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests" version="2.22.0"/>
@@ -87,6 +87,14 @@ Doplněk vyžaduje aktivní předplatné na STANDASHOW.cz.</description>
           <screenshot>resources/screenshot-4.png</screenshot>
         </assets>
         <news>[COLOR slategrey]Poznámka: Neumím programovat, a už vůbec ne v Pythonu. Drtivou většinu kódu vygeneroval Claude.AI. A leccos také GitHub Copilot :)[/COLOR]
+2.1.0 (2026-12-31)
+• Bezpečnost: konfigurační stránka vyžaduje jednorázový kód, který zobrazí Kodi (Zjistit adresu konfigurační stránky), a uloženou cookie už neukazuje
+• Bezpečnost: konfigurační stránka se otevírá jen přes IP adresu a odmítá požadavky z cizích webů
+• Konfigurační stránka se vypne hned po uložení cookie nebo po vypnutí v nastavení (dříve běžela až 10 minut)
+• Bezpečnost: do logu se už nezapisují přístupové tokeny videí a odkazy na VIP stream
+• Bezpečnost: cookie se posílá jen přes HTTPS; přísnější kontrola adres z webu i odkazů plugin://
+• README: upozornění, kde je cookie uložená
+
 2.0.0 (2026-12-26)
 • TALK.cz je teď STANDASHOW.cz - doplněk přepsaný pro nový web
 • Nové menu: STANDANEWS, Nejnovější videa, Standa doporučuje, Playlisty, Hledat, Živě
